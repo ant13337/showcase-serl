@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+a:hover{
+  text-shadow: 0px 0px 5px white;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: calc(100vh + 1px);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+.slideshow-content{
+  width: 70vw;
+  height: 39.375vw;
+}
+body.fullscreen #slideshow .slideshow-content{
+  width: auto;
+  height: auto;
+  min-width: 90vw;
+  min-height: 90vh;
+}
+.qr{
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  width: 100px;
+  height: 100px;
+}
+
+.hide-ui button,
+.hide-ui .absolute.bottom-2 {
+  display: none;
+}
+/* Hide cursor when inactive */
+.hide-cursor {
+  cursor: none;
+}
+
+/* Fade-in and fade-out animations for UI elements */
+.fade-in {
+  opacity: 1;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.fade-out {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.slideshow-text{
+  background-color: transparent;
+  font-size: 16px;
+}
+
+#slideshow{
+  overflow: hidden;
+}
+
+#slideshow .slideshow-content img{
+  width: 35vw;
+  max-height: 40vh;
+}
+
+body.fullscreen #slideshow .slideshow-content .slideshow-text{
+  font-size: 20px;
+}
+
+body.fullscreen #slideshow .slideshow-content h2 .slideshow-text{
+  font-size: 20px;
+}
+
+body.fullscreen #slideshow .slideshow-content p .slideshow-text{
+  font-size: 20px;
+}
+
+body.fullscreen #slideshow .slideshow-content strong .slideshow-text{
+  font-size: 20px;
+}
+
+body.fullscreen #slideshow .slideshow-content img{
+  width: 50vw;
+  max-height: 60vh;
+}
+
+
+body.fullscreen .qr{
+  width: 150px;
+  height: 150px;
+}
+
+
+body.fullscreen #slideshow {
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+}
+#slideshow{
+  border-radius: 5px;
+}
+
+.card{
+  width: 320px;
+  height: 520px;
+}
+.tag{
+  max-width: 240px;
+  height: 28px;
+  text-overflow: ellipsis; 
+}
+
+/* HTML: <div class="loader"></div> */
+.loader {
+  width: 55px;
+  aspect-ratio: 1;
+  --g1: conic-gradient(from 90deg at 3px 3px, transparent 90deg, var(--loader-color) 0);
+  --g2: conic-gradient(from -90deg at 22px 22px, transparent 90deg, var(--loader-color) 0);
+  background: var(--g1), var(--g1), var(--g1), var(--g2), var(--g2), var(--g2);
+  background-size: 25px 25px;
+  background-repeat: no-repeat;
+  animation: l7 1.5s infinite;
+}
+
+@keyframes l7 {
+  0% { background-position: 0 0, 0 100%, 100% 100%; }
+  25% { background-position: 100% 0, 0 100%, 100% 100%; }
+  50% { background-position: 100% 0, 0 0, 100% 100%; }
+  75% { background-position: 100% 0, 0 0, 0 100%; }
+  100% { background-position: 100% 100%, 0 0, 0 100%; }
+}
+
+.external-link:hover{
+  text-shadow: 0px 0px 5px rgb(96, 157, 255);
+  color: rgb(96, 157, 255);
+  text-decoration: underline;
+}
+.external-link{
+  color: rgb(0, 98, 255);
+}
